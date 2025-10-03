@@ -1,0 +1,159 @@
+<!doctype html>
+
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مدرسة الأمراء الخاصة</title>
+  <style>
+    :root{--primary:#0b5;--dark:#123;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:Tahoma, Arial, sans-serif;margin:0;background:#f6f9fb;color:var(--dark);}
+    header{background:linear-gradient(90deg, #0b5 0%, #06a 100%);color:#fff;padding:28px 16px}
+    .container{max-width:1000px;margin:18px auto;padding:0 16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:68px;height:68px;border-radius:12px;background:#fff22;display:flex;align-items:center;justify-content:center;font-weight:700;color:#063}
+    h1{margin:0;font-size:22px}
+    nav{margin-top:12px}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:14px}
+    .hero{background:#fff;border-radius:12px;padding:20px;margin-top:16px;box-shadow:0 6px 18px rgba(10,10,20,0.06)}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .card{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(10,10,20,0.04)}
+    .card h2{margin-top:0}
+    .programs ul{padding-left:18px;margin:8px 0}
+    form label{display:block;margin:10px 0 6px}
+    input[type=text],input[type=email],textarea,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px}
+    textarea{min-height:120px}
+    button{background:var(--primary);border:none;color:#053;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+    .muted{color:var(--muted);font-size:14px}
+    footer{padding:18px;text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}nav a{display:inline-block;margin:6px 8px 0 0}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo">أ</div>
+        <div>
+          <h1>مدرسة الأمراء الخاصة</h1>
+          <div class="muted">بيئة تعليمية متميزة تربّي قادة الغد</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">عن المدرسة</a>
+        <a href="#programs">البرامج</a>
+        <a href="#contact">للتواصل</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero card">
+      <div class="grid">
+        <div>
+          <h2 id="about">مرحباً بكم في مدرسة الأمراء الخاصة</h2>
+          <p class="muted">نقدم برنامجاً تعليمياً متكاملاً من الصف الأول وحتى نهاية المرحلة الثانوية، مع تركيز على التفكير النقدي والمهارات الحياتية والأنشطة اللامنهجية.</p>
+          <p><strong>مدرستنا من أفضل المدارس الخاصة.</strong></p>
+          <div class="programs">
+            <h3 id="programs">أقسامنا وبرامجنا</h3>
+            <ul>
+              <li>البرنامج الأكاديمي المتقدم</li>
+              <li>النشاطات الرياضية والفنية</li>
+              <li>مختبرات علوم وحاسب آلي مجهزة</li>
+            </ul>
+          </div>
+
+          <p>ساعات العمل: من الأحد إلى الخميس، 7:30 ص — 1:30 ظ.</p>
+        </div>
+
+        <aside class="card">
+          <h3>أخبار سريعة</h3>
+          <p class="muted">تحديثات عن الفعاليات، اختبارات الشهر، وأنشطة الأهالي — تتابعونها هنا.</p>
+          <ul class="muted">
+            <li>تابعونا لمعرفة آخر المستجدات قريباً</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card" id="contact" style="margin-top:16px">
+      <h2>للتواصل معنا</h2>
+      <p class="muted">املأ النموذج أدناه أو استخدم معلومات الاتصال السريعة.</p>
+
+      <div class="grid" style="grid-template-columns:1fr 360px;gap:16px">
+        <div>
+          <form id="contactForm" onsubmit="return handleSubmit(event)">
+            <label for="name">الاسم الكامل</label>
+            <input id="name" name="name" type="text" placeholder="اسم ولي الأمر أو الطالب" required>
+
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" name="email" type="email" placeholder="name@example.com" required>
+
+            <label for="phone">رقم الهاتف (اختياري)</label>
+            <input id="phone" name="phone" type="text" placeholder="010xxxxxxxx">
+
+            <label for="message">الرسالة</label>
+            <textarea id="message" name="message" placeholder="اكتب سؤالك أو رسالتك هنا" required></textarea>
+
+            <label for="subject">الموضوع</label>
+            <select id="subject" name="subject">
+              <option>معلومات عامة</option>
+              <option>تسجيل</option>
+              <option>استفسار عن برنامج</option>
+              <option>آخر</option>
+            </select>
+
+            <div style="margin-top:12px;display:flex;gap:10px;align-items:center;">
+              <button type="submit">أرسل</button>
+              <div id="formStatus" class="muted">لم تُرسل أية رسالة بعد.</div>
+            </div>
+          </form>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3>بيانات التواصل السريعة</h3>
+            <p><strong>الهاتف:</strong> 01114703862</p>
+            <p><strong>البريد الإلكتروني:</strong> info@alomaraa-school.example</p>
+            <p><strong>العنوان:</strong> مدينة السلام خلف مساكن العبد الجديدة عرب القرعان</p>
+            <p class="muted">ساعات الرد عادةً خلال 24 ساعة عمل.</p>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>موقعنا على الخريطة</h3>
+            <iframe src="https://maps.app.goo.gl/98NQ7qaXwC5zM9NDA?g_st=ac" width="100%" height="260" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    © <span id="year"></span> مدرسة الأمراء الخاصة — جميع الحقوق محفوظة
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+
+      if(!name || !email || !message){
+        status.textContent = 'الرجاء تعبئة الحقول المطلوبة.';
+        return false;
+      }
+
+      status.textContent = 'جارٍ إرسال الرسالة...';
+      setTimeout(()=>{
+        status.textContent = 'تم إرسال رسالتك! سنرد قريباً.';
+        document.getElementById('contactForm').reset();
+      },900);
+
+      return false;
+    }
+  </script>
+</body>
+</html>
